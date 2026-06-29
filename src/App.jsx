@@ -448,6 +448,24 @@ function App() {
     if (savedLogs) setLogs(JSON.parse(savedLogs));
     if (savedMissed) setMissedPeriods(JSON.parse(savedMissed));
   }, []);
+
+  // Programmatically hide Spline watermark logo
+  useEffect(() => {
+    const hideSplineLogo = () => {
+      const viewer = document.querySelector('spline-viewer');
+      if (viewer && viewer.shadowRoot) {
+        const logo = viewer.shadowRoot.querySelector('#logo') || 
+                     viewer.shadowRoot.querySelector('.spline-watermark') || 
+                     viewer.shadowRoot.querySelector('a[href*="spline.design"]') ||
+                     viewer.shadowRoot.querySelector('a');
+        if (logo) {
+          logo.remove();
+        }
+      }
+    };
+    const interval = setInterval(hideSplineLogo, 100);
+    return () => clearInterval(interval);
+  }, []);
   
   // Save configurations
   const handleSaveConfig = (period, cycle, lastDate) => {
@@ -930,12 +948,11 @@ function App() {
             </svg>
 
             {/* CENTER OF RINGS: Spline Uterus Model */}
-            <div className="absolute w-[76%] h-[76%] rounded-full overflow-hidden flex items-center justify-center z-10 bg-slate-950/20 backdrop-blur-sm pointer-events-auto">
-              <iframe 
-                src="https://my.spline.design/untitled-tc8rvGUegPWNz8G7zaapA9zk/" 
-                className="absolute w-[155%] h-[155%] border-none bg-transparent pointer-events-auto top-1/2 left-1/2"
-                style={{ transform: 'translate(-50%, -46%)' }}
-                title="ASTRA Uterus 3D Scan"
+            <div className="absolute w-[94%] h-[94%] rounded-full overflow-hidden flex items-center justify-center z-10 bg-slate-950/20 backdrop-blur-sm pointer-events-auto">
+              <spline-viewer 
+                url="https://prod.spline.design/EmmJbWlarn2oK7hp/scene.splinecode" 
+                className="absolute w-[320%] h-[320%] bg-transparent pointer-events-auto top-1/2 left-1/2"
+                style={{ transform: 'translate(-50%, -50%) scale(2.2)' }}
               />
               
               {/* Soft ring overlay */}
@@ -1328,7 +1345,7 @@ function App() {
 
       {/* FOOTER INFO STRUCTURE */}
       <footer className="text-center text-[8px] md:text-[9px] text-slate-600 tracking-widest font-orbitron uppercase border-t border-slate-900 pt-4 mt-6 flex justify-between items-center relative z-10">
-        <span>BIOMETRIC DATA MATRIX V1.12.97</span>
+        <span>BIOMETRIC DATA MATRIX V1.12.98</span>
         <span>ASTRA TRACKING SYSTEMS INC.</span>
       </footer>
     </div>
